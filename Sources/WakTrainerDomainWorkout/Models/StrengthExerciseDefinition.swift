@@ -11,16 +11,20 @@ public struct StrengthExerciseDefinition:
     public let name: String
     public let supportedEquipment:
         [StrengthEquipment]
+    /// Nil when the exercise has no verified muscle classification.
+    public let muscleTargets: StrengthMuscleTargets?
 
     public init(
         id: String,
         name: String,
         supportedEquipment:
-            [StrengthEquipment]
+            [StrengthEquipment],
+        muscleTargets: StrengthMuscleTargets? = nil
     ) {
         self.id = id
         self.name = name
         self.supportedEquipment =
             supportedEquipment
+        self.muscleTargets = muscleTargets
     }
 }
